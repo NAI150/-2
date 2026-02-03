@@ -1,0 +1,123 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>職場復帰支援 UIモック</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app" data-theme="dark" data-font="m">
+    <!-- LEFT -->
+    <aside class="sidebar">
+      <div class="side-top">
+        <button id="btnBack" class="btn ghost full" title="未実装（戻る風のボタン）">← 戻る</button>
+        <div id="sideStatus" class="side-status card">
+          <div class="side-status__title">状況パネル</div>
+          <div class="side-status__row">
+            <span class="pill ok">休業中</span>
+            <span class="muted">次回面談: <b>2/05</b></span>
+          </div>
+          <div class="side-status__row">
+            <span class="dot danger"></span><span class="muted">注意: 生活リズム</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- dynamic area (chat groups / life calendar / guide toc / AI examples) -->
+      <div id="sideDynamic" class="side-dynamic">
+        <!-- JS render -->
+      </div>
+
+      <!-- NAV -->
+      <nav class="nav">
+        <button class="nav-item" data-screen="chat" title="Discord風のグループ→チャット表示">
+          <span class="nav-ic">💬</span><span>チャット</span>
+          <small class="nav-desc">グループ/既読/添付</small>
+        </button>
+        <button class="nav-item" data-screen="life" title="生活記録：カレンダー・タイムライン・カード追加">
+          <span class="nav-ic">📅</span><span>生活記録</span>
+          <small class="nav-desc">カンバン/リスト</small>
+        </button>
+        <button class="nav-item" data-screen="interview" title="復職面談用の問診票：ステップ入力">
+          <span class="nav-ic">📝</span><span>復職面談問診票</span>
+          <small class="nav-desc">アコーディオン</small>
+        </button>
+        <button class="nav-item" data-screen="plan" title="復帰支援プラン：誰が/いつ決めたかが見える">
+          <span class="nav-ic">🧭</span><span>復帰支援プラン</span>
+          <small class="nav-desc">バッジ/確認</small>
+        </button>
+        <button class="nav-item" data-screen="flow" title="相談・連絡フロー：質問→選択肢で誘導、テンプレ挿入">
+          <span class="nav-ic">🧩</span><span>相談・連絡フロー</span>
+          <small class="nav-desc">分岐/テンプレ</small>
+        </button>
+        <button class="nav-item" data-screen="guide" title="社内復職手引き：目次/検索/メモ">
+          <span class="nav-ic">📚</span><span>社内復職手引き</span>
+          <small class="nav-desc">検索/メモ</small>
+        </button>
+        <button class="nav-item" data-screen="ai" title="AIチャット（UIのみ）：例文クリック→入力">
+          <span class="nav-ic">🤖</span><span>AIチャット</span>
+          <small class="nav-desc">ダミー応答</small>
+        </button>
+        <button class="nav-item" data-screen="settings" title="設定：外観/文字サイズなど">
+          <span class="nav-ic">⚙️</span><span>設定</span>
+          <small class="nav-desc">テーマ/文字</small>
+        </button>
+      </nav>
+
+      <!-- bottom fixed calendar + settings icon -->
+      <div class="side-bottom">
+        <div id="miniCalendar" class="mini-cal card">
+          <!-- JS render -->
+        </div>
+        <button id="btnSettingsIcon" class="fab" title="設定へ">
+          ⚙️
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT -->
+    <main class="main">
+      <header class="main-header">
+        <div class="main-title">
+          <h1 id="screenTitle">チャット</h1>
+          <p id="screenDesc" class="muted">グループを選ぶと右にチャットが表示されます。</p>
+        </div>
+        <div class="main-actions">
+          <button id="btnExport" class="btn primary" title="未実装（エクスポート）">エクスポート</button>
+        </div>
+      </header>
+
+      <div id="mainContent" class="main-content">
+        <!-- JS render -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal card">
+      <div class="modal-header">
+        <div>
+          <div id="modalTitle" class="modal-title">モーダル</div>
+          <div id="modalSub" class="muted small">説明</div>
+        </div>
+        <button id="modalClose" class="btn ghost">×</button>
+      </div>
+      <div id="modalBody" class="modal-body">
+        <!-- JS -->
+      </div>
+      <div class="modal-footer">
+        <button id="modalCancel" class="btn ghost">閉じる</button>
+        <button id="modalOk" class="btn primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
